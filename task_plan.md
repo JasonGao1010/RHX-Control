@@ -77,8 +77,7 @@ Last updated: 2026-05-26 14:04 CST
 
 ## Known Risks
 
-- `.git/` 为空无效目录
-- Data TCP 只验证了 1 通道（Demo 模式），128 通道需真实硬件
+- Data TCP 只验证了 1/4 通道（Demo 模式），32/128 通道需真实硬件
 - 甲方 Python 源码尚未获取（taskflow.md 记录了完整架构但无源码）
 - 电压换算公式 `*0.195` 需与 .rhs 文件对照确认
 - Protocol A/B 长期调度未在真实闭环中验证
