@@ -5,3 +5,6 @@ build_*
 *.exe
 __pycache__/
 *.pyc
+venv/
+.pytest_cache/
+*.bak
