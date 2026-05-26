@@ -1,0 +1,86 @@
+# RHX Closed Loop — default configuration
+# All hardcoded values from taskflow.md live here.
+
+device:
+  name: "RHS128"
+  channels_per_port: 32
+  ports: ["A", "B", "C", "D"]
+  adc_range: 65536          # 16-bit ADC
+  voltage_scaling: 0.195    # uV per LSB, needs cross-verification with .rhs files
+
+tcp:
+  host: "127.0.0.1"
+  command_port: 5000
+  waveform_data_port: 5001
+  spike_data_port: 5002
+  timeout: 5.0
+
+acquisition:
+  sample_rate: 30000        # Hz, RHS chip fixed rate
+  frames_per_block: 128
+  downsampled_rate: 2000    # Hz, for PSD processing
+
+preprocessing:
+  bandpass_low: 0.1         # Hz
+  bandpass_high: 200        # Hz
+  notch_freqs: [50, 150, 200]  # Hz
+
+psd:
+  freq_range: [20, 40]      # Hz, band of interest
+  window_size: 2000         # samples, for welch
+  overlap: 0.5
+  nperseg: null             # null = auto from window_size
+
+baseline:
+  mode: "median"            # median or mean
+  collection_period: 30     # seconds of data to compute baseline
+  update_enabled: false     # whether to update baseline during monitoring
+
+thresholds:
+  start_ratio: 1.5          # PSD_ratio < 1.5 triggers start
+  stop_ratio: 3.0           # PSD_ratio > 3.0 triggers immediate stop
+  start_duration: 5.0       # seconds ratio must stay below start_ratio
+  start_rule: "any"         # any or all channels must satisfy condition
+  stop_rule: "any"          # any or all channels must satisfy condition
+
+stimulation:
+  # Global trigger — all target channels pre-bound to KeyPressF1
+  trigger_source: "KeyPressF1"
+  # Pulse waveform defaults (per-channel, overridden by protocol)
+  shape: "Biphasic"
+  polarity: "NegativeFirst"
+  first_phase_amplitude_uA: 0.0    # dry-run default, must be approved by lab
+  second_phase_amplitude_uA: 0.0
+  first_phase_duration_us: 200
+  second_phase_duration_us: 200
+  interphase_delay_us: 100
+  pulse_or_train: "SinglePulse"
+  number_of_pulses: 1
+  # Protocol defaults
+  protocol_A:
+    label: "LTP-like theta burst"
+    cycles: 3
+    cycle_duration_s: 300
+    bursts_per_cycle: 5
+    burst_interval_ms: 200
+    pulse_per_burst: 1
+  protocol_B:
+    label: "LTD-like 1 Hz"
+    duration_s: 900
+    frequency_hz: 1
+
+logging:
+  level: "INFO"
+  log_dirs:
+    runtime: "logs/runtime"
+    events: "logs/events"
+    psd: "logs/psd"
+    errors: "logs/errors"
+
+# Simulated data generator settings (for --simulate mode)
+simulate:
+  sample_rate: 30000
+  n_channels: 128
+  noise_amplitude: 10.0     # uV, baseline noise
+  psd_modulation: 3.0       # factor to modulate 20-40Hz power
+  trigger_channels: [10, 11, 18, 19]  # channels that get modulated

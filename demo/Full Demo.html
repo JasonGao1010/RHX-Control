@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BrainStim 全流程软件演示</title>
+  <link rel="stylesheet" href="Full Demo.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <h1>BrainStim 全流程软件演示</h1>
+        <p>把当前已经完成的软件能力放在同一页：32 通道采集链路、波形、PSD、Core/Sub-core、闭环刺激逻辑和 RHX dry-run 命令一起展示。</p>
+      </div>
+      <div class="status-badge">
+        <strong>RHS/RHX 路径模拟</strong>
+        <span>采集为仿真，刺激输出为 dry-run</span>
+      </div>
+    </header>
+
+    <section class="summary-grid" aria-label="模拟硬件状态摘要">
+      <article class="summary-tile">
+        <span>路径状态</span>
+        <strong id="metric-device">--</strong>
+      </article>
+      <article class="summary-tile">
+        <span>原始采样</span>
+        <strong id="metric-sample-rate">--</strong>
+      </article>
+      <article class="summary-tile">
+        <span>处理速率</span>
+        <strong id="metric-process-rate">--</strong>
+      </article>
+      <article class="summary-tile">
+        <span>闭环状态</span>
+        <strong id="metric-state">--</strong>
+      </article>
+      <article class="summary-tile blocked">
+        <span>刺激输出</span>
+        <strong id="metric-output">--</strong>
+      </article>
+    </section>
+
+    <section class="claim-board" aria-label="汇报摘要">
+      <article class="claim-card primary">
+        <span>软件部分</span>
+        <strong id="claim-requirements">--</strong>
+        <p>不依赖硬件的内容，已用代码、仿真、dry-run 和报告串起来。</p>
+      </article>
+      <article class="claim-card">
+        <span>流程图步骤</span>
+        <strong id="claim-flowchart">--</strong>
+        <p>从连接、采集、计算到 start/stop，都有对应入口。</p>
+      </article>
+      <article class="claim-card">
+        <span>已跑检查</span>
+        <strong id="claim-tests">--</strong>
+        <p>C++、Python、报告生成和页面检查都已纳入验证。</p>
+      </article>
+      <article class="claim-card blocked">
+        <span>硬件后确认</span>
+        <strong id="claim-hardware">--</strong>
+        <p>真实刺激仍关闭，等待接线、参数和台架验证。</p>
+      </article>
+    </section>
+
+    <nav class="view-tabs" aria-label="功能视图">
+      <button type="button" class="active" data-view="system">实时工作台</button>
+      <button type="button" data-view="pipeline">信号处理</button>
+      <button type="button" data-view="loop">闭环逻辑</button>
+      <button type="button" data-view="interfaces">接口和命令</button>
+      <button type="button" data-view="coverage">需求对照</button>
+      <button type="button" data-view="acceptance">已验 / 待验</button>
+    </nav>
+
+    <section class="main-grid" aria-label="全功能演示区">
+      <section class="panel grid-panel" aria-labelledby="grid-title">
+        <div class="panel-heading">
+          <div>
+            <h2 id="grid-title">采集与阵列状态</h2>
+            <p id="step-summary">选择一个闭环时刻，查看模拟采集数据怎样进入软件流程。</p>
+          </div>
+          <output id="active-target-count" class="metric-pill">0 个刺激目标</output>
+        </div>
+        <div id="hardware-strip" class="hardware-strip" aria-label="模拟硬件连接状态"></div>
+        <div id="electrode-grid" class="electrode-grid" aria-label="4x8 电极阵列"></div>
+        <div class="legend-row">
+          <span><i class="legend idle"></i>空闲</span>
+          <span><i class="legend core"></i>Core</span>
+          <span><i class="legend subcore"></i>Sub-core</span>
+          <span><i class="legend active"></i>刺激中</span>
+          <span><i class="legend stop"></i>停止触发</span>
+        </div>
+        <section class="live-waveform" aria-labelledby="waveform-title">
+          <div class="waveform-heading">
+            <div>
+              <h3 id="waveform-title">实时 LFP 波形模拟</h3>
+              <p>显示 Core/Sub-core 代表通道，波形幅度随当前 PSD ratio 变化。</p>
+            </div>
+            <output id="sample-window">2.0 s buffer</output>
+          </div>
+          <svg id="waveform-view" class="waveform-view" viewBox="0 0 840 270" role="img" aria-label="模拟 LFP 波形"></svg>
+          <div id="channel-readout" class="channel-readout" aria-label="通道读数"></div>
+        </section>
+      </section>
+
+      <aside class="panel timeline-panel" aria-labelledby="timeline-title">
+        <div class="panel-heading compact">
+          <h2 id="timeline-title">闭环时间线</h2>
+          <output id="selected-time">t=0s</output>
+        </div>
+        <div class="sim-controls" aria-label="仿真播放控制">
+          <button id="play-sim" class="play-button" type="button" aria-pressed="false">播放仿真</button>
+          <label for="step-slider">
+            <span>时间进度</span>
+            <input id="step-slider" type="range" min="0" max="5" value="0" step="1">
+          </label>
+        </div>
+        <div id="sim-phase-rail" class="sim-phase-rail" aria-label="当前仿真阶段"></div>
+        <div id="step-buttons" class="step-buttons"></div>
+        <article id="step-detail" class="step-detail"></article>
+        <div id="decision-list" class="decision-list"></div>
+      </aside>
+
+      <section class="panel view-panel" aria-live="polite">
+        <div id="view-system" class="view-pane active">
+          <div class="panel-heading compact">
+            <h2>实时工作台</h2>
+            <p>快速说明当前软件已经做到什么、如何验证，以及哪些内容还要等硬件。</p>
+          </div>
+          <div id="stakeholder-summary" class="stakeholder-summary" aria-label="汇报要点"></div>
+          <div id="hardware-metrics" class="hardware-metrics"></div>
+          <div id="module-grid" class="module-grid"></div>
+          <div id="event-log" class="event-log" aria-label="模拟事件日志"></div>
+        </div>
+
+        <div id="view-pipeline" class="view-pane">
+          <div class="panel-heading compact">
+            <h2>信号处理链路</h2>
+            <p>模拟 32 通道 LFP 输入到 PSD 阈值判断。</p>
+          </div>
+          <div id="parameter-panel" class="parameter-panel" aria-label="闭环参数调节">
+            <label>
+              <span>Core 触发阈值</span>
+              <input id="core-threshold" type="number" min="1" max="8" step="0.1">
+            </label>
+            <label>
+              <span>稳定阈值</span>
+              <input id="quiet-threshold" type="number" min="1" max="6" step="0.1">
+            </label>
+            <label>
+              <span>PSD 窗长 s</span>
+              <input id="window-seconds" type="number" min="0.1" max="10" step="0.1">
+            </label>
+            <label>
+              <span>PSD 步长 s</span>
+              <input id="step-seconds" type="number" min="0.05" max="5" step="0.05">
+            </label>
+          </div>
+          <ol id="pipeline-list" class="pipeline-list"></ol>
+          <div id="parameter-readout" class="parameter-readout"></div>
+          <h3 class="subsection-title">PSD 热图</h3>
+          <div id="psd-heatmap" class="psd-heatmap" aria-label="32 通道 PSD 热图"></div>
+          <h3 class="subsection-title">Core/Sub-core PSD 比例</h3>
+          <div id="psd-bars" class="psd-bars"></div>
+        </div>
+
+        <div id="view-loop" class="view-pane">
+          <div class="panel-heading compact">
+            <h2>闭环逻辑</h2>
+            <p>10 分钟稳定门控，15 分钟 ON / 10 分钟 OFF，Core 超阈值立即停止。</p>
+          </div>
+          <div class="table-wrap">
+            <table id="loop-table">
+              <thead>
+                <tr>
+                  <th>时间</th>
+                  <th>状态</th>
+                  <th>输入</th>
+                  <th>动作</th>
+                  <th>目标</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="view-interfaces" class="view-pane">
+          <div class="panel-heading compact">
+            <h2>接口和命令</h2>
+            <p>Python/pybind11 dry-run 接口与 RHX Remote TCP 命令预览。</p>
+          </div>
+          <div class="interface-grid">
+            <section>
+              <h3>Python / pybind11</h3>
+              <ul id="api-list" class="check-list"></ul>
+            </section>
+            <section>
+              <h3>RHX TCP Dry Run</h3>
+              <pre id="command-preview" class="command-preview"></pre>
+            </section>
+          </div>
+        </div>
+
+        <div id="view-coverage" class="view-pane">
+          <div class="panel-heading compact">
+            <h2>需求对照</h2>
+            <p>把项目需求和参考流程图逐项对应到当前 demo、代码和测试。</p>
+          </div>
+          <div class="coverage-layout">
+            <section>
+              <h3>项目需求对照表</h3>
+              <div id="requirement-coverage" class="coverage-list"></div>
+            </section>
+            <section>
+              <h3>参考流程图对应关系</h3>
+              <ol id="flowchart-coverage" class="flowchart-list"></ol>
+            </section>
+          </div>
+        </div>
+
+        <div id="view-acceptance" class="view-pane">
+          <div class="panel-heading compact">
+            <h2>已验 / 待验</h2>
+            <p>左侧是当前已经验证的软件内容，右侧是必须等硬件后才能确认的部分。</p>
+          </div>
+          <div class="acceptance-grid">
+            <section>
+              <h3>检查记录</h3>
+              <ul id="quality-list" class="quality-list"></ul>
+            </section>
+            <section>
+              <h3>已验证</h3>
+              <ul id="acceptance-list" class="check-list"></ul>
+            </section>
+            <section>
+              <h3>硬件后验证</h3>
+              <ul id="hardware-list" class="gate-list"></ul>
+            </section>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script src="Full Demo.js"></script>
+</body>
+</html>

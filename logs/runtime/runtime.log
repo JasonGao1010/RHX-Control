@@ -1,0 +1,174 @@
+2026-05-26 14:48:17,806 [INFO] ==================================================
+2026-05-26 14:48:17,806 [INFO] RHX Closed-Loop Controller starting
+2026-05-26 14:48:17,806 [INFO] Starting SIMULATE mode
+2026-05-26 14:48:17,806 [INFO] Channels active: 128 (['C1', 'C2', 'C3', 'C4', 'C5']...)
+2026-05-26 14:48:29,274 [INFO] ==================================================
+2026-05-26 14:48:29,274 [INFO] RHX Closed-Loop Controller starting
+2026-05-26 14:48:29,274 [INFO] Starting SIMULATE mode
+2026-05-26 14:48:29,275 [INFO] Channels active: 128 (['D1', 'D2', 'D3', 'D4', 'D5']...)
+2026-05-26 14:48:43,239 [INFO] ==================================================
+2026-05-26 14:48:43,239 [INFO] RHX Closed-Loop Controller starting
+2026-05-26 14:48:43,239 [INFO] Starting SIMULATE mode
+2026-05-26 14:48:43,239 [INFO] Channels active: 128 (['D1', 'D2', 'D3', 'D4', 'D5']...)
+2026-05-26 14:48:43,239 [INFO] Collecting baseline (30s, 30 blocks)...
+2026-05-26 14:48:59,227 [INFO] ==================================================
+2026-05-26 14:48:59,227 [INFO] RHX Closed-Loop Controller starting
+2026-05-26 14:48:59,227 [INFO] Starting SIMULATE mode
+2026-05-26 14:48:59,227 [INFO] Channels active: 128 (['B1', 'B2', 'B3', 'B4', 'B5']...)
+2026-05-26 14:48:59,228 [INFO] Collecting baseline (30s, 30 blocks)...
+2026-05-26 14:48:59,730 [INFO]   Baseline 1/30 (1s)
+2026-05-26 14:49:00,169 [INFO]   Baseline 2/30 (2s)
+2026-05-26 14:49:00,621 [INFO]   Baseline 3/30 (3s)
+2026-05-26 14:49:01,046 [INFO]   Baseline 4/30 (4s)
+2026-05-26 14:49:01,484 [INFO]   Baseline 5/30 (5s)
+2026-05-26 14:49:01,922 [INFO]   Baseline 6/30 (6s)
+2026-05-26 14:49:02,364 [INFO]   Baseline 7/30 (7s)
+2026-05-26 14:49:02,815 [INFO]   Baseline 8/30 (8s)
+2026-05-26 14:49:03,249 [INFO]   Baseline 9/30 (9s)
+2026-05-26 14:49:03,712 [INFO]   Baseline 10/30 (10s)
+2026-05-26 14:49:04,202 [INFO]   Baseline 11/30 (11s)
+2026-05-26 14:49:04,710 [INFO]   Baseline 12/30 (12s)
+2026-05-26 14:49:05,175 [INFO]   Baseline 13/30 (13s)
+2026-05-26 14:49:05,651 [INFO]   Baseline 14/30 (14s)
+2026-05-26 14:49:06,105 [INFO]   Baseline 15/30 (15s)
+2026-05-26 14:49:06,546 [INFO]   Baseline 16/30 (16s)
+2026-05-26 14:49:06,993 [INFO]   Baseline 17/30 (17s)
+2026-05-26 14:49:07,442 [INFO]   Baseline 18/30 (18s)
+2026-05-26 14:49:07,910 [INFO]   Baseline 19/30 (19s)
+2026-05-26 14:49:08,343 [INFO]   Baseline 20/30 (20s)
+2026-05-26 14:49:08,794 [INFO]   Baseline 21/30 (21s)
+2026-05-26 14:49:09,231 [INFO]   Baseline 22/30 (22s)
+2026-05-26 14:49:09,681 [INFO]   Baseline 23/30 (23s)
+2026-05-26 14:49:10,130 [INFO]   Baseline 24/30 (24s)
+2026-05-26 14:49:10,588 [INFO]   Baseline 25/30 (25s)
+2026-05-26 14:49:11,020 [INFO]   Baseline 26/30 (26s)
+2026-05-26 14:49:11,477 [INFO]   Baseline 27/30 (27s)
+2026-05-26 14:49:11,961 [INFO]   Baseline 28/30 (28s)
+2026-05-26 14:49:12,468 [INFO]   Baseline 29/30 (29s)
+2026-05-26 14:49:12,942 [INFO]   Baseline 30/30 (30s)
+2026-05-26 14:49:12,943 [INFO] Baseline computed: [2.09049758e+303 9.60189776e+302 1.63682317e+303 4.14236894e+302
+ 1.42759742e+303]...
+2026-05-26 14:49:15,764 [INFO] Block   1/120 | State: MONITORING  | Ratios: ['0.05', '0.96', '1.93']
+2026-05-26 14:49:16,319 [INFO] Block   2/120 | State: MONITORING  | Ratios: ['1.00', '1.73', '0.20']
+2026-05-26 14:49:16,888 [INFO] Block   3/120 | State: MONITORING  | Ratios: ['0.97', '1.74', '1.40']
+2026-05-26 14:49:17,421 [INFO] Block   4/120 | State: MONITORING  | Ratios: ['0.25', '2.15', '0.90']
+2026-05-26 14:49:17,976 [INFO] Block   5/120 | State: MONITORING  | Ratios: ['1.84', '0.02', '3.24']
+2026-05-26 14:49:18,528 [INFO] Block   6/120 | State: MONITORING  | Ratios: ['1.75', '0.86', '5.42']
+2026-05-26 14:49:19,096 [INFO] Block   7/120 | State: MONITORING  | Ratios: ['0.01', '2.86', '0.26']
+2026-05-26 14:49:19,630 [INFO] Block   8/120 | State: MONITORING  | Ratios: ['2.11', '0.02', '0.02']
+2026-05-26 14:49:20,199 [INFO] Block   9/120 | State: MONITORING  | Ratios: ['2.18', '4.56', '0.02']
+2026-05-26 14:49:20,767 [INFO] Block  10/120 | State: MONITORING  | Ratios: ['0.01', '0.15', '0.01']
+2026-05-26 14:49:21,341 [INFO] Block  11/120 | State: MONITORING  | Ratios: ['0.73', '1.19', '0.16']
+2026-05-26 14:49:21,892 [INFO] Block  12/120 | State: MONITORING  | Ratios: ['1.31', '2.42', '0.76']
+2026-05-26 14:49:22,465 [INFO] Block  13/120 | State: MONITORING  | Ratios: ['0.12', '3.86', '0.39']
+2026-05-26 14:49:23,020 [INFO] Block  14/120 | State: MONITORING  | Ratios: ['0.00', '0.08', '0.30']
+2026-05-26 14:49:23,593 [INFO] Block  15/120 | State: MONITORING  | Ratios: ['1.20', '0.03', '0.38']
+2026-05-26 14:49:24,163 [INFO] Block  16/120 | State: MONITORING  | Ratios: ['0.14', '0.01', '0.73']
+2026-05-26 14:49:24,729 [INFO] Block  17/120 | State: MONITORING  | Ratios: ['0.77', '2.82', '2.52']
+2026-05-26 14:49:25,293 [INFO] Block  18/120 | State: MONITORING  | Ratios: ['0.42', '4.94', '7.56']
+2026-05-26 14:49:25,863 [INFO] Block  19/120 | State: MONITORING  | Ratios: ['0.76', '0.82', '1.02']
+2026-05-26 14:49:26,414 [INFO] Block  20/120 | State: MONITORING  | Ratios: ['4.79', '4.81', '2.96']
+2026-05-26 14:49:26,968 [INFO] Block  21/120 | State: MONITORING  | Ratios: ['0.04', '3.90', '0.00']
+2026-05-26 14:49:26,968 [INFO]   >> Increased 30Hz modulation to trigger start
+2026-05-26 14:49:27,522 [INFO] Block  22/120 | State: MONITORING  | Ratios: ['0.49', '0.60', '0.23']
+2026-05-26 14:49:28,091 [INFO] Block  23/120 | State: MONITORING  | Ratios: ['5.02', '0.01', '2.79']
+2026-05-26 14:49:28,624 [INFO] Block  24/120 | State: MONITORING  | Ratios: ['0.85', '0.76', '1.31']
+2026-05-26 14:49:29,182 [INFO] Block  25/120 | State: MONITORING  | Ratios: ['3.98', '1.91', '0.90']
+2026-05-26 14:49:29,734 [INFO] Block  26/120 | State: MONITORING  | Ratios: ['1.72', '1.70', '0.86']
+2026-05-26 14:49:30,331 [INFO] Block  27/120 | State: MONITORING  | Ratios: ['5.29', '7.12', '2.29']
+2026-05-26 14:49:30,913 [INFO] Block  28/120 | State: MONITORING  | Ratios: ['0.61', '7.44', '0.23']
+2026-05-26 14:49:31,517 [INFO] Block  29/120 | State: MONITORING  | Ratios: ['4.08', '4.01', '2.11']
+2026-05-26 14:49:32,092 [INFO] Block  30/120 | State: MONITORING  | Ratios: ['1.44', '1.29', '0.75']
+2026-05-26 14:49:32,651 [INFO] Block  31/120 | State: MONITORING  | Ratios: ['4.68', '2.87', '0.68']
+2026-05-26 14:49:33,200 [INFO] Block  32/120 | State: MONITORING  | Ratios: ['1.95', '1.88', '1.41']
+2026-05-26 14:49:33,774 [INFO] Block  33/120 | State: MONITORING  | Ratios: ['3.06', '1.07', '2.26']
+2026-05-26 14:49:34,342 [INFO] Block  34/120 | State: MONITORING  | Ratios: ['6.19', '2.71', '1.44']
+2026-05-26 14:49:34,918 [INFO] Block  35/120 | State: MONITORING  | Ratios: ['0.02', '2.96', '0.70']
+2026-05-26 14:49:35,475 [INFO] Block  36/120 | State: MONITORING  | Ratios: ['5.00', '3.98', '4.75']
+2026-05-26 14:49:36,041 [INFO] Block  37/120 | State: MONITORING  | Ratios: ['0.24', '7.34', '1.16']
+2026-05-26 14:49:36,609 [INFO] Block  38/120 | State: MONITORING  | Ratios: ['0.27', '5.87', '1.99']
+2026-05-26 14:49:37,193 [INFO] Block  39/120 | State: MONITORING  | Ratios: ['2.91', '1.21', '1.62']
+2026-05-26 14:49:37,739 [INFO] Block  40/120 | State: MONITORING  | Ratios: ['0.63', '0.59', '0.89']
+2026-05-26 14:49:38,327 [INFO] Block  41/120 | State: MONITORING  | Ratios: ['8.42', '7.51', '0.36']
+2026-05-26 14:49:38,941 [INFO] Block  42/120 | State: MONITORING  | Ratios: ['0.77', '3.50', '4.73']
+2026-05-26 14:49:39,565 [INFO] Block  43/120 | State: MONITORING  | Ratios: ['2.51', '1.40', '8.02']
+2026-05-26 14:49:40,122 [INFO] Block  44/120 | State: MONITORING  | Ratios: ['0.09', '6.37', '6.57']
+2026-05-26 14:49:40,676 [INFO] Block  45/120 | State: MONITORING  | Ratios: ['0.20', '1.13', '0.16']
+2026-05-26 14:49:41,236 [INFO] Block  46/120 | State: MONITORING  | Ratios: ['0.42', '9.59', '9.76']
+2026-05-26 14:49:41,818 [INFO] Block  47/120 | State: MONITORING  | Ratios: ['5.50', '1.15', '2.79']
+2026-05-26 14:49:42,372 [INFO] Block  48/120 | State: MONITORING  | Ratios: ['4.54', '3.13', '4.65']
+2026-05-26 14:49:43,023 [INFO] Block  49/120 | State: MONITORING  | Ratios: ['0.53', '1.48', '0.49']
+2026-05-26 14:49:43,668 [INFO] Block  50/120 | State: MONITORING  | Ratios: ['15.78', '2.84', '1.85']
+2026-05-26 14:49:44,302 [INFO] Block  51/120 | State: MONITORING  | Ratios: ['1.63', '3.16', '8.01']
+2026-05-26 14:49:44,302 [INFO]   >> Reduced 30Hz modulation to allow stop
+2026-05-26 14:49:44,902 [INFO] Block  52/120 | State: MONITORING  | Ratios: ['0.48', '0.54', '1.47']
+2026-05-26 14:49:45,501 [INFO] Block  53/120 | State: MONITORING  | Ratios: ['0.61', '5.58', '0.04']
+2026-05-26 14:49:46,053 [INFO] Block  54/120 | State: MONITORING  | Ratios: ['1.18', '1.38', '0.47']
+2026-05-26 14:49:46,622 [INFO] Block  55/120 | State: MONITORING  | Ratios: ['0.10', '0.01', '0.62']
+2026-05-26 14:49:47,213 [INFO] Block  56/120 | State: MONITORING  | Ratios: ['0.65', '1.05', '0.02']
+2026-05-26 14:49:47,834 [INFO] Block  57/120 | State: MONITORING  | Ratios: ['0.05', '0.09', '0.40']
+2026-05-26 14:49:48,391 [INFO] Block  58/120 | State: MONITORING  | Ratios: ['0.16', '0.00', '0.01']
+2026-05-26 14:49:48,969 [INFO] Block  59/120 | State: MONITORING  | Ratios: ['0.05', '0.88', '0.08']
+2026-05-26 14:49:49,518 [INFO] Block  60/120 | State: MONITORING  | Ratios: ['0.57', '0.14', '1.05']
+2026-05-26 14:49:50,085 [INFO] Block  61/120 | State: MONITORING  | Ratios: ['0.09', '0.03', '0.35']
+2026-05-26 14:49:50,652 [INFO] Block  62/120 | State: MONITORING  | Ratios: ['1.46', '0.69', '1.18']
+2026-05-26 14:49:51,237 [INFO] Block  63/120 | State: STIM_ON     | Ratios: ['0.00', '0.15', '0.01']
+2026-05-26 14:49:51,788 [INFO] Block  64/120 | State: STIM_ON     | Ratios: ['0.50', '0.60', '0.00']
+2026-05-26 14:49:52,360 [INFO] Block  65/120 | State: STIM_ON     | Ratios: ['0.06', '1.41', '0.21']
+2026-05-26 14:49:52,925 [INFO] Block  66/120 | State: STIM_ON     | Ratios: ['0.17', '0.04', '0.01']
+2026-05-26 14:49:53,510 [INFO] Block  67/120 | State: STIM_ON     | Ratios: ['0.98', '2.09', '0.26']
+2026-05-26 14:49:54,055 [INFO] Block  68/120 | State: STIM_ON     | Ratios: ['0.01', '0.09', '0.30']
+2026-05-26 14:49:54,613 [INFO] Block  69/120 | State: STIM_ON     | Ratios: ['0.17', '0.20', '0.27']
+2026-05-26 14:49:55,188 [INFO] Block  70/120 | State: STIM_ON     | Ratios: ['0.05', '0.06', '0.00']
+2026-05-26 14:49:55,793 [INFO] Block  71/120 | State: STIM_ON     | Ratios: ['0.03', '1.86', '0.19']
+2026-05-26 14:49:56,338 [INFO] Block  72/120 | State: MONITORING  | Ratios: ['4.91', '0.18', '2.42']
+2026-05-26 14:49:56,899 [INFO] Block  73/120 | State: MONITORING  | Ratios: ['0.10', '0.15', '0.52']
+2026-05-26 14:49:57,456 [INFO] Block  74/120 | State: MONITORING  | Ratios: ['0.29', '1.06', '0.04']
+2026-05-26 14:49:58,026 [INFO] Block  75/120 | State: MONITORING  | Ratios: ['0.01', '0.26', '0.01']
+2026-05-26 14:49:58,570 [INFO] Block  76/120 | State: MONITORING  | Ratios: ['1.18', '0.27', '0.63']
+2026-05-26 14:49:59,133 [INFO] Block  77/120 | State: MONITORING  | Ratios: ['0.59', '0.00', '0.30']
+2026-05-26 14:49:59,692 [INFO] Block  78/120 | State: MONITORING  | Ratios: ['0.01', '0.19', '3.26']
+2026-05-26 14:50:00,270 [INFO] Block  79/120 | State: MONITORING  | Ratios: ['0.24', '0.43', '1.22']
+2026-05-26 14:50:00,828 [INFO] Block  80/120 | State: MONITORING  | Ratios: ['0.03', '0.93', '0.00']
+2026-05-26 14:50:01,398 [INFO] Block  81/120 | State: MONITORING  | Ratios: ['0.02', '0.69', '0.21']
+2026-05-26 14:50:01,963 [INFO] Block  82/120 | State: MONITORING  | Ratios: ['0.56', '0.66', '0.03']
+2026-05-26 14:50:02,558 [INFO] Block  83/120 | State: MONITORING  | Ratios: ['0.12', '2.38', '0.22']
+2026-05-26 14:50:03,114 [INFO] Block  84/120 | State: MONITORING  | Ratios: ['0.00', '0.01', '1.65']
+2026-05-26 14:50:07,118 [INFO] Block  85/120 | State: STIM_ON     | Ratios: ['0.04', '0.26', '0.00']
+2026-05-26 14:50:07,713 [INFO] Block  86/120 | State: STIM_ON     | Ratios: ['0.02', '0.35', '1.87']
+2026-05-26 14:50:08,302 [INFO] Block  87/120 | State: STIM_ON     | Ratios: ['0.44', '0.12', '0.86']
+2026-05-26 14:50:08,866 [INFO] Block  88/120 | State: STIM_ON     | Ratios: ['0.03', '0.24', '0.14']
+2026-05-26 14:50:09,464 [INFO] Block  89/120 | State: STIM_ON     | Ratios: ['0.81', '0.26', '0.42']
+2026-05-26 14:50:10,039 [INFO] Block  90/120 | State: STIM_ON     | Ratios: ['0.03', '2.79', '0.01']
+2026-05-26 14:50:10,621 [INFO] Block  91/120 | State: STIM_ON     | Ratios: ['0.47', '0.06', '2.79']
+2026-05-26 14:50:11,172 [INFO] Block  92/120 | State: STIM_ON     | Ratios: ['0.55', '1.12', '0.14']
+2026-05-26 14:50:11,760 [INFO] Block  93/120 | State: STIM_ON     | Ratios: ['0.34', '0.17', '0.18']
+2026-05-26 14:50:12,331 [INFO] Block  94/120 | State: STIM_ON     | Ratios: ['0.06', '0.87', '0.02']
+2026-05-26 14:50:12,922 [INFO] Block  95/120 | State: STIM_ON     | Ratios: ['0.09', '1.06', '0.51']
+2026-05-26 14:50:13,482 [INFO] Block  96/120 | State: STIM_ON     | Ratios: ['0.17', '0.01', '0.21']
+2026-05-26 14:50:14,063 [INFO] Block  97/120 | State: STIM_ON     | Ratios: ['0.00', '0.17', '0.05']
+2026-05-26 14:50:14,642 [INFO] Block  98/120 | State: STIM_ON     | Ratios: ['0.03', '1.44', '0.09']
+2026-05-26 14:50:15,250 [INFO] Block  99/120 | State: STIM_ON     | Ratios: ['0.05', '1.59', '0.68']
+2026-05-26 14:50:15,805 [INFO] Block 100/120 | State: STIM_ON     | Ratios: ['1.13', '0.65', '0.16']
+2026-05-26 14:50:16,370 [INFO] Block 101/120 | State: STIM_ON     | Ratios: ['0.01', '0.00', '0.14']
+2026-05-26 14:50:16,927 [INFO] Block 102/120 | State: STIM_ON     | Ratios: ['0.00', '2.89', '0.04']
+2026-05-26 14:50:17,499 [INFO] Block 103/120 | State: STIM_ON     | Ratios: ['0.86', '0.37', '0.01']
+2026-05-26 14:50:18,037 [INFO] Block 104/120 | State: STIM_ON     | Ratios: ['0.00', '2.03', '0.00']
+2026-05-26 14:50:18,595 [INFO] Block 105/120 | State: STIM_ON     | Ratios: ['0.05', '0.01', '2.15']
+2026-05-26 14:50:19,146 [INFO] Block 106/120 | State: STIM_ON     | Ratios: ['0.13', '0.13', '0.00']
+2026-05-26 14:50:19,713 [INFO] Block 107/120 | State: STIM_ON     | Ratios: ['0.00', '0.70', '0.00']
+2026-05-26 14:50:20,250 [INFO] Block 108/120 | State: STIM_ON     | Ratios: ['1.79', '0.43', '0.00']
+2026-05-26 14:50:20,815 [INFO] Block 109/120 | State: STIM_ON     | Ratios: ['0.34', '0.56', '0.15']
+2026-05-26 14:50:21,368 [INFO] Block 110/120 | State: STIM_ON     | Ratios: ['0.98', '0.07', '0.06']
+2026-05-26 14:50:21,929 [INFO] Block 111/120 | State: STIM_ON     | Ratios: ['0.00', '1.06', '1.12']
+2026-05-26 14:50:22,468 [INFO] Block 112/120 | State: STIM_ON     | Ratios: ['0.01', '1.75', '0.07']
+2026-05-26 14:50:23,024 [INFO] Block 113/120 | State: STIM_ON     | Ratios: ['0.25', '0.00', '0.01']
+2026-05-26 14:50:23,598 [INFO] Block 114/120 | State: STIM_ON     | Ratios: ['2.48', '0.04', '0.38']
+2026-05-26 14:50:24,179 [INFO] Block 115/120 | State: MONITORING  | Ratios: ['7.24', '3.64', '0.00']
+2026-05-26 14:50:24,738 [INFO] Block 116/120 | State: MONITORING  | Ratios: ['0.17', '0.12', '0.30']
+2026-05-26 14:50:25,308 [INFO] Block 117/120 | State: MONITORING  | Ratios: ['0.97', '0.29', '0.03']
+2026-05-26 14:50:25,877 [INFO] Block 118/120 | State: MONITORING  | Ratios: ['0.01', '0.01', '0.22']
+2026-05-26 14:50:26,464 [INFO] Block 119/120 | State: MONITORING  | Ratios: ['0.03', '0.29', '0.00']
+2026-05-26 14:50:27,020 [INFO] Block 120/120 | State: MONITORING  | Ratios: ['0.08', '0.02', '0.16']
+2026-05-26 14:50:27,121 [INFO] Simulation complete. Stim ON cycles: 2
+2026-05-26 14:50:27,126 [INFO] Session ended
