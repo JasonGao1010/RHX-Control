@@ -1,3 +1,5 @@
+<!-- LEGACY FILE — last updated 2026-05-12. Project migrated to Python rhx_closed_loop (2026-05-26). Current state lives in task_plan.md, worklog.md, artifact_index.md. -->
+
 ## Session 2026-05-07 21:17 +0800
 - Trigger: User invoked $00 for a new Intan RHS/RHX 32-channel 4x8 stimulation system task and supplied the official Intan-RHX GitHub repository.
 - Selected Phase: /02 - requirements, architecture, API boundary, and evaluation design.

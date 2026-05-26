@@ -1,3 +1,5 @@
+<!-- LEGACY FILE — last updated 2026-05-12. Project migrated to Python rhx_closed_loop (2026-05-26). Current state lives in task_plan.md, worklog.md, artifact_index.md. -->
+
 # Workspace Manifest
 
 | Timestamp | Phase | File | Change | Description |

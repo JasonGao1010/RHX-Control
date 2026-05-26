@@ -1,5 +1,22 @@
 # Worklog
 
+## 2026-05-26 15:30-15:45 /01 审查与修复
+
+- Trigger: `/00 审查并修复当前工作区，确保正确、同步一致`
+- Outcome: 修复 7 个问题，工作区一致性验证通过。
+- 修复:
+  - README.md 测试数 48 → 59（与 pytest 实际输出一致）
+  - artifact_index.md 测试数同步更新，补充 test_rhx_data_stream.py、pyproject.toml、多通道/协议验证记录
+  - .git/ 重新初始化为合法 git 仓库，添加 .gitignore（venv/、logs/、.pytest_cache/、*.bak）
+  - 移除 tests/ 下 3 个遗留 .bak 文件和 __pycache__/
+  - progress.md、findings.md、MANIFEST.md 添加 LEGACY 标记指向当前记忆文件
+- 验证:
+  - `python3 -m pytest tests/ -v` → 59 passed in 2.46s
+  - `git status` → clean
+  - Python 依赖: numpy 2.4.4, scipy 1.17.1, pytest 9.0.3
+- 未解决: 无。所有确认的低风险错误已修复。
+- Next: `/00 继续推进当前课题`
+
 ## 2026-05-26 15:05-15:25 /03 收尾：多通道验证 + 协议时序 + 解析器测试 + pyproject.toml
 
 - Trigger: `/00 继续做完，直至没有真实硬件和甲方源码条件下能做的全做完`
