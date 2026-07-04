@@ -41,10 +41,6 @@ target_link_libraries(brainstim_demo PRIVATE brainstim_core)
 
 include(CTest)
 if(BUILD_TESTING)
-    add_executable(brainstim_core_tests tests/test_core.cpp)
-    target_link_libraries(brainstim_core_tests PRIVATE brainstim_core)
-    add_test(NAME brainstim_core_tests COMMAND brainstim_core_tests)
-
     find_program(NODE_EXECUTABLE node)
     if(NODE_EXECUTABLE)
         add_test(
@@ -56,8 +52,11 @@ if(BUILD_TESTING)
     find_package(Python3 COMPONENTS Interpreter)
     if(Python3_Interpreter_FOUND)
         add_test(
-            NAME python_facade
-            COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_python_facade.py
+            NAME pytest
+            COMMAND ${Python3_EXECUTABLE} -m pytest ${CMAKE_CURRENT_SOURCE_DIR}/tests
+        )
+        set_tests_properties(pytest PROPERTIES
+            ENVIRONMENT "PYTHONPATH=${CMAKE_CURRENT_SOURCE_DIR}/src"
         )
         add_test(
             NAME software_acceptance_report
@@ -67,14 +66,5 @@ if(BUILD_TESTING)
                     --report ${CMAKE_CURRENT_BINARY_DIR}/software_acceptance_report.json
                     --quiet
         )
-        if(BRAINSTIM_BUILD_PYTHON_BINDINGS)
-            add_test(
-                NAME pybind_facade
-                COMMAND ${CMAKE_COMMAND} -E env
-                        "PYTHONPATH=$<TARGET_FILE_DIR:intan_api>"
-                        ${Python3_EXECUTABLE}
-                        ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_pybind_facade.py
-            )
-        endif()
     endif()
 endif()

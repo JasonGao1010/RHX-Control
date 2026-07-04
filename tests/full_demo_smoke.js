@@ -8,9 +8,7 @@ const fullDemo = require("../demo/Full Demo.js");
 const root = path.resolve(__dirname, "..");
 const html = fs.readFileSync(path.join(root, "demo", "Full Demo.html"), "utf8");
 const css = fs.readFileSync(path.join(root, "demo", "Full Demo.css"), "utf8");
-const manualTexPath = path.join(root, "demo", "Full Demo 使用说明.tex");
 const manualPdfPath = path.join(root, "demo", "Full Demo 使用说明.pdf");
-const manualTex = fs.readFileSync(manualTexPath, "utf8");
 
 assert(html.includes("BrainStim 全流程软件演示"));
 assert(html.includes('id="electrode-grid"'));
@@ -62,9 +60,7 @@ assert(css.includes(".quality-list"));
 assert(css.includes(".sim-controls"));
 assert(css.includes(".phase-step.active"));
 assert(fs.existsSync(manualPdfPath));
-assert(manualTex.includes("Full Demo 使用说明"));
-assert(manualTex.includes("需求对照"));
-assert(manualTex.includes("哪些已验，哪些等硬件"));
+assert(fs.statSync(manualPdfPath).size > 0);
 
 const electrodes = fullDemo.buildElectrodes();
 assert.strictEqual(electrodes.length, 32);

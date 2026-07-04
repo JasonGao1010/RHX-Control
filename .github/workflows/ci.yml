@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[test]"
+
+      - name: Configure CMake project
+        run: cmake -S . -B build -DBUILD_TESTING=ON
+
+      - name: Build CMake targets
+        run: cmake --build build --parallel
+
+      - name: Run Python tests
+        run: python -m pytest
+
+      - name: Run CTest smoke checks
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Generate software acceptance report
+        run: python python/run_software_acceptance.py --config config/software_demo_config.json --report build/software_acceptance_report.json
+
+      - name: Run browser demo smoke test
+        run: node tests/full_demo_smoke.js

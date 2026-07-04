@@ -1,11 +1,35 @@
+# Build outputs
 build/
-build_*
+build_*/
+cmake-build-*/
+dist/
+*.egg-info/
 *.o
 *.obj
 *.exe
+*.so
+*.dll
+*.dylib
+
+# Python local state
 __pycache__/
-*.pyc
-venv/
+*.py[cod]
 .pytest_cache/
-*.bak
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+venv/
+.venv/
+
+# Runtime artifacts
 logs/
+*.log
+*.bak
+
+# Editor and OS files
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
