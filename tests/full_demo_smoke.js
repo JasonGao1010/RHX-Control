@@ -3,12 +3,11 @@
 const assert = require("assert");
 const fs = require("fs");
 const path = require("path");
-const fullDemo = require("../demo/Full Demo.js");
+const fullDemo = require("../demo/full_demo.js");
 
 const root = path.resolve(__dirname, "..");
-const html = fs.readFileSync(path.join(root, "demo", "Full Demo.html"), "utf8");
-const css = fs.readFileSync(path.join(root, "demo", "Full Demo.css"), "utf8");
-const manualPdfPath = path.join(root, "demo", "Full Demo 使用说明.pdf");
+const html = fs.readFileSync(path.join(root, "demo", "full_demo.html"), "utf8");
+const css = fs.readFileSync(path.join(root, "demo", "full_demo.css"), "utf8");
 
 assert(html.includes("BrainStim 全流程软件演示"));
 assert(html.includes('id="electrode-grid"'));
@@ -39,7 +38,7 @@ assert(html.includes('id="claim-flowchart"'));
 assert(html.includes('id="claim-tests"'));
 assert(html.includes('id="claim-hardware"'));
 assert(html.includes('id="stakeholder-summary"'));
-assert(html.includes('src="Full Demo.js"'));
+assert(html.includes('src="full_demo.js"'));
 assert(css.includes("grid-template-areas:"));
 assert(css.includes(".claim-board"));
 assert(css.includes(".stakeholder-summary"));
@@ -59,8 +58,6 @@ assert(css.includes(".flowchart-list"));
 assert(css.includes(".quality-list"));
 assert(css.includes(".sim-controls"));
 assert(css.includes(".phase-step.active"));
-assert(fs.existsSync(manualPdfPath));
-assert(fs.statSync(manualPdfPath).size > 0);
 
 const electrodes = fullDemo.buildElectrodes();
 assert.strictEqual(electrodes.length, 32);
@@ -87,7 +84,7 @@ assert.strictEqual(coverageSummary.flowchartSteps, 8);
 assert.strictEqual(coverageSummary.acceptanceChecks, 6);
 assert.strictEqual(coverageSummary.hardwareGates, 5);
 assert.strictEqual(fullDemo.fullDemoData.stakeholderSummary.length, 4);
-assert(fullDemo.fullDemoData.stakeholderSummary.some((item) => item.title.includes("需求逐项")));
+assert(fullDemo.fullDemoData.stakeholderSummary.some((item) => item.title.includes("功能覆盖")));
 
 assert.strictEqual(fullDemo.fullDemoData.scenario.length, 23);
 assert(fullDemo.fullDemoData.scenario[fullDemo.fullDemoData.scenario.length - 1].time >= 4500);
@@ -201,7 +198,7 @@ assert(fullDemo.fullDemoData.apiCalls.includes("calculate(data)"));
 assert(fullDemo.fullDemoData.apiCalls.includes("status()"));
 assert.strictEqual(fullDemo.fullDemoData.qualityEvidence.length, 6);
 assert(fullDemo.fullDemoData.qualityEvidence.some((item) => item.includes("hardware_output=disabled")));
-assert(fullDemo.fullDemoData.qualityEvidence.some((item) => item.includes("pybind_facade")));
+assert(fullDemo.fullDemoData.qualityEvidence.some((item) => item.includes("pybind11")));
 
 const rows = fullDemo.loopRows();
 assert.strictEqual(rows[0].time, "00:00");

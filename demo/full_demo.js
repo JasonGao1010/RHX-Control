@@ -366,11 +366,11 @@ const fullDemoData = {
     "status()"
   ],
   acceptanceChecks: [
-    "C++ core tests 通过",
-    "Python facade tests 通过",
+    "CMake 构建通过",
+    "Python tests 通过",
     "software_acceptance=PASS",
     "浏览器 demo 检查通过",
-    "pybind11 源码保留，现有 intan_api 模块快速检查通过",
+    "pybind11 绑定源码保留为可选路径",
     "hardware_output=disabled"
   ],
   hardwareGates: [
@@ -382,8 +382,8 @@ const fullDemoData = {
   ],
   stakeholderSummary: [
     {
-      title: "需求逐项可查",
-      text: "需求对照页把 V1 要求、参考流程图、代码位置和测试结果放在一起。"
+      title: "功能覆盖可查",
+      text: "功能覆盖页把主要软件能力、代码位置和测试入口放在一起。"
     },
     {
       title: "主流程可播放",
@@ -511,9 +511,9 @@ const fullDemoData = {
     }
   ],
   qualityEvidence: [
-    "C++ core tests 检查电极模型、DSP、空间识别和闭环状态机",
-    "Python facade tests 检查 connect/configure/start/read_data/calculate/update/start/stop/status",
-    "pybind_facade 检查 intan_api 绑定层 start/read/calculate/update/status",
+    "CMake 构建检查 C++ dry-run core 和 CLI demo",
+    "Python tests 检查 connect/configure/start/read_data/calculate/update/start/stop/status",
+    "pybind11 绑定源码保留为可选扩展路径",
     "software_acceptance_report 记录 config、32 通道样本、feature、决策、事件和覆盖标志",
     "full_demo_smoke 检查展示页关键元素、覆盖统计和 dry-run 命令",
     "hardware_output=disabled，真实刺激输出没有被打开"

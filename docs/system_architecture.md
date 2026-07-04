@@ -154,7 +154,7 @@ Current implementation status:
 - `python/run_closed_loop_demo.py` demonstrates the flow from simulated data to stimulation decisions.
 - `config/software_demo_config.json` controls dry-run protocol A/B placeholders, closed-loop timing, threshold ratios, and scenario steps without code edits.
 - `python/run_software_acceptance.py` writes a JSON report for software-only acceptance: config validation, 32-channel sample summaries, region decisions, start/stop decisions, coverage flags, and event logs.
-- `bindings/intan_api_pybind.cpp` prepares an optional C++ pybind11 module source, disabled unless explicitly enabled in CMake. When enabled, `tests/test_pybind_facade.py` verifies the dry-run binding API.
+- `bindings/intan_api_pybind.cpp` prepares an optional C++ pybind11 module source, disabled unless explicitly enabled in CMake.
 
 Later implementation:
 

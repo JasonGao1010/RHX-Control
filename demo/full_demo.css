@@ -968,7 +968,7 @@ tr:last-child td {
 }
 
 .check-list li::before {
-  content: "已验";
+  content: "软件检查";
   display: inline-block;
   margin-right: 8px;
   color: var(--green);

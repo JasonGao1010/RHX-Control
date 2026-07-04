@@ -1,29 +1,29 @@
 # RHX Closed-Loop Stimulation Controller
 
-Python and C++ software for an Intan RHX/RHS closed-loop stimulation workflow. The main Python path connects to RHX Command TCP and Data TCP, computes online PSD features, tracks per-channel baselines, and schedules stimulation protocols from threshold decisions. The C++ path preserves an earlier dry-run core for protocol generation, requirement checks, and browser-demo evidence.
+Software for an Intan RHX/RHS closed-loop stimulation workflow. The Python path handles RHX TCP communication, online signal processing, baseline tracking, threshold detection, and stimulation scheduling. The C++ path keeps a dry-run core for protocol validation and command generation.
 
-The current repository is software-ready for simulation and bench preparation. Real stimulation remains hardware-gated: electrode mapping, stimulation limits, load/tissue validation, and emergency-stop behavior must be approved before live output is enabled.
+This repository is suitable for simulation, software testing, and bench preparation. It is not a cleared live-stimulation system. Real output should stay disabled until the electrode map, stimulation limits, load or tissue model, and stop behavior have been reviewed in the lab.
 
-## What It Does
+## Features
 
-- Reads RHX Data TCP waveform blocks and converts samples to voltage.
-- Computes 20-40 Hz band power and baseline ratios per channel.
-- Runs threshold logic and a closed-loop state machine.
-- Configures RHX stimulation settings through Command TCP.
-- Supports a no-hardware simulation mode for development and testing.
-- Includes a browser demo and software-only acceptance report for project review.
+- RHX Command TCP client for run control, stimulation upload, and manual trigger commands.
+- RHX Data TCP parser for streamed waveform blocks.
+- 128-channel Python signal path with band power, baseline ratio, and threshold logic.
+- Offline C++ protocol model and RHX command generator.
+- Simulation mode for development without Intan hardware.
+- Automated checks through pytest, CTest, and a browser-demo smoke test.
 
-## Repository Layout
+## Layout
 
 ```text
 src/rhx_closed_loop/    Python closed-loop package
 include/brainstim/      C++ dry-run core headers
-src/*.cpp               C++ dry-run core and demo sources
-python/                 Software acceptance and demo helpers
-config/                 Example runtime and acceptance configs
-tests/                  pytest and Node smoke tests
-docs/                   Design notes, audits, and project records
-demo/                   Browser demo and PDF handout
+src/*.cpp               C++ dry-run core and CLI demo
+python/                 Software acceptance helpers
+config/                 Example runtime configs
+tests/                  Python and Node smoke tests
+docs/                   Public design notes
+demo/                   Static browser demo
 scripts/                Local helper scripts
 ```
 
@@ -38,23 +38,21 @@ python -m pip install -e ".[test]"
 python main.py --simulate
 ```
 
-Live mode requires Intan RHX running with Command TCP and Data TCP enabled:
+Live mode requires RHX to be running with Command TCP and Data TCP enabled:
 
 ```bash
 python main.py --live --config config/default_config.yaml
 ```
 
-When running RHX on Windows from WSL, set the Windows Python executable and working directory explicitly:
+For WSL-to-Windows runs, provide the Windows interpreter and project directory explicitly:
 
 ```bash
 WIN_PYTHON='C:\Path\To\Python312\python.exe' \
-WIN_WORKDIR='C:\Path\To\brain_scripts' \
+WIN_WORKDIR='C:\Path\To\rhx_project' \
 ./scripts/win_python.sh main.py --live
 ```
 
 ## Verification
-
-Run the current software checks from the repository root:
 
 ```bash
 python -m pytest
@@ -65,18 +63,22 @@ python python/run_software_acceptance.py --config config/software_demo_config.js
 node tests/full_demo_smoke.js
 ```
 
-The software-only acceptance report writes to `build/software_acceptance_report.json`, which is intentionally ignored by git.
+The acceptance report is written under `build/` and is not tracked by git.
 
-## Hardware Boundary
+## Demo
 
-This code must not be treated as a cleared medical or experimental stimulation system. Before any live stimulation, confirm:
+Open `demo/full_demo.html` in a browser to inspect the static software-flow demo. It uses simulated data and dry-run RHX commands only.
 
-- electrode-to-RHX channel mapping;
-- lab-approved protocol amplitudes, pulse widths, frequencies, charge recovery, and refractory limits;
-- bench behavior with the intended load or tissue model;
-- stop, disconnect, and emergency-stop behavior;
-- whether the active experiment protocol permits closed-loop stimulation.
+## Safety Boundary
+
+Before live stimulation, confirm at minimum:
+
+- the physical electrode-to-RHX channel mapping;
+- approved amplitude, pulse width, frequency, charge recovery, and refractory limits;
+- behavior on a safe load or tissue model;
+- disconnect, stop, and emergency-stop behavior;
+- whether the active protocol permits closed-loop stimulation.
 
 ## License
 
-No open-source license has been selected yet. Until a license file is added, all rights are reserved by the repository owner.
+No open-source license has been selected. Until a license file is added, all rights are reserved by the repository owner.

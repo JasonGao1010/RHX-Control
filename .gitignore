@@ -27,6 +27,22 @@ logs/
 *.log
 *.bak
 
+# Local project records and private handoff material
+MANIFEST.md
+artifact_index.md
+findings.md
+progress.md
+task_plan.md
+worklog.md
+docs/first_version_plan.md
+docs/software_completion_audit.md
+docs/software_only_acceptance.md
+docs/taskflow.md
+docs/*.docx
+docs/*.png
+demo/*.pdf
+scripts/test_stim_trigger.py
+
 # Editor and OS files
 .idea/
 .vscode/

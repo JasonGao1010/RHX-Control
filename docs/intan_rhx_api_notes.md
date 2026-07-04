@@ -2,8 +2,6 @@
 
 Source inspected: https://github.com/Intan-Technologies/Intan-RHX
 
-Read-only clone used for source analysis: `/tmp/Intan-RHX`
-
 ## Verified Source Facts
 
 - The official RHX README describes RHX as data acquisition software for Intan RHD and RHS systems, including the RHS stim/recording controller.
@@ -131,8 +129,8 @@ The `startup.ini` template documents RHS sample rates of 20000, 25000, and 30000
 - Require an emergency stop path that calls `resetSequencers()` and disables active stimulation triggers.
 - Keep Remote TCP and native RHX backends behind the same project interface until the first live integration path is chosen.
 
-## Open Questions
+## Hardware Questions
 
 - Is the 32-channel array connected as one physical headstage on one port using two RHS2116 streams, or split across ports?
 - What current, pulse-width, frequency, and charge limits are allowed for the intended preparation?
-- Should the deliverable be a standalone application, a Qt GUI, a command-line tool, or a fork/extension of RHX?
+- Should the application remain a command-line tool, add a small GUI, or integrate more directly with RHX?

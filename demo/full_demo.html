@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BrainStim 全流程软件演示</title>
-  <link rel="stylesheet" href="Full Demo.css">
+  <link rel="stylesheet" href="full_demo.css">
 </head>
 <body>
   <main class="app-shell">
@@ -42,14 +42,14 @@
       </article>
     </section>
 
-    <section class="claim-board" aria-label="汇报摘要">
+    <section class="claim-board" aria-label="软件状态摘要">
       <article class="claim-card primary">
         <span>软件部分</span>
         <strong id="claim-requirements">--</strong>
         <p>不依赖硬件的内容，已用代码、仿真、dry-run 和报告串起来。</p>
       </article>
       <article class="claim-card">
-        <span>流程图步骤</span>
+        <span>控制流程</span>
         <strong id="claim-flowchart">--</strong>
         <p>从连接、采集、计算到 start/stop，都有对应入口。</p>
       </article>
@@ -70,8 +70,8 @@
       <button type="button" data-view="pipeline">信号处理</button>
       <button type="button" data-view="loop">闭环逻辑</button>
       <button type="button" data-view="interfaces">接口和命令</button>
-      <button type="button" data-view="coverage">需求对照</button>
-      <button type="button" data-view="acceptance">已验 / 待验</button>
+      <button type="button" data-view="coverage">功能覆盖</button>
+      <button type="button" data-view="acceptance">验证边界</button>
     </nav>
 
     <section class="main-grid" aria-label="全功能演示区">
@@ -129,7 +129,7 @@
             <h2>实时工作台</h2>
             <p>快速说明当前软件已经做到什么、如何验证，以及哪些内容还要等硬件。</p>
           </div>
-          <div id="stakeholder-summary" class="stakeholder-summary" aria-label="汇报要点"></div>
+          <div id="stakeholder-summary" class="stakeholder-summary" aria-label="软件状态要点"></div>
           <div id="hardware-metrics" class="hardware-metrics"></div>
           <div id="module-grid" class="module-grid"></div>
           <div id="event-log" class="event-log" aria-label="模拟事件日志"></div>
@@ -206,16 +206,16 @@
 
         <div id="view-coverage" class="view-pane">
           <div class="panel-heading compact">
-            <h2>需求对照</h2>
-            <p>把项目需求和参考流程图逐项对应到当前 demo、代码和测试。</p>
+            <h2>功能覆盖</h2>
+            <p>把主要功能点对应到当前 demo、代码和测试。</p>
           </div>
           <div class="coverage-layout">
             <section>
-              <h3>项目需求对照表</h3>
+              <h3>功能覆盖表</h3>
               <div id="requirement-coverage" class="coverage-list"></div>
             </section>
             <section>
-              <h3>参考流程图对应关系</h3>
+              <h3>控制流程对应关系</h3>
               <ol id="flowchart-coverage" class="flowchart-list"></ol>
             </section>
           </div>
@@ -223,7 +223,7 @@
 
         <div id="view-acceptance" class="view-pane">
           <div class="panel-heading compact">
-            <h2>已验 / 待验</h2>
+            <h2>验证边界</h2>
             <p>左侧是当前已经验证的软件内容，右侧是必须等硬件后才能确认的部分。</p>
           </div>
           <div class="acceptance-grid">
@@ -232,7 +232,7 @@
               <ul id="quality-list" class="quality-list"></ul>
             </section>
             <section>
-              <h3>已验证</h3>
+              <h3>软件检查</h3>
               <ul id="acceptance-list" class="check-list"></ul>
             </section>
             <section>
@@ -244,6 +244,6 @@
       </section>
     </section>
   </main>
-  <script src="Full Demo.js"></script>
+  <script src="full_demo.js"></script>
 </body>
 </html>
