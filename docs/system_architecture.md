@@ -1,4 +1,6 @@
-# System Architecture Draft
+# C++ prototype architecture
+
+This design note covers the 32-channel C++ prototype. See the [Python signal path](../theory.md) for the 128-channel implementation.
 
 ## Objective
 

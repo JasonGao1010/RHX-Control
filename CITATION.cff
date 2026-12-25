@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+type: software
+title: "RHX-Control: Multichannel signal processing and offline control for Intan RHX"
+message: "Please cite the software revision used in your work."
+authors:
+  - given-names: Jinze
+    family-names: Gao
+repository-code: "https://github.com/JasonGao1010/RHX-Control"
+license: MIT

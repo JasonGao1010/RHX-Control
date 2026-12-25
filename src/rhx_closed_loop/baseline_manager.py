@@ -48,7 +48,7 @@ class BaselineManager:
 
         Returns:
             (n_channels,) ratio array (current/baseline).
-            Returns inf where baseline is 0 or NaN.
+            Returns the input power where the baseline is zero or NaN.
         """
         baseline = self._baseline.copy()
         # Replace NaN or zero baseline with 1 to avoid division issues
